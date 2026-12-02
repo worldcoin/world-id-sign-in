@@ -6,7 +6,8 @@ export async function register() {
   try {
     if (
       typeof window === "undefined" &&
-      process.env.NEXT_RUNTIME === "nodejs"
+      process.env.NEXT_RUNTIME === "nodejs" &&
+      process.env.NODE_ENV === "production"
     ) {
       console.log("Registering dd-trace");
 
