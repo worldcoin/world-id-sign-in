@@ -52,7 +52,6 @@ export const validateRequestSchema = async <T extends yup.Schema>({
     if (error instanceof yup.ValidationError) {
       const code = OIDCErrorCodes.InvalidRequest;
       const errorParams = new URLSearchParams({
-        ...rawParams,
         code,
       });
 
@@ -74,12 +73,13 @@ export const validateRequestSchema = async <T extends yup.Schema>({
       };
     }
 
-    console.error("Unhandled yup validation error.", { error, req });
+    console.error("Unhandled request validation error.", {
+      errorType: error instanceof Error ? error.name : typeof error,
+    });
 
     const code = OIDCErrorCodes.ServerError;
     const detail = "Something went wrong. Please try again or contact support.";
     const errorParams = new URLSearchParams({
-      ...rawParams,
       code,
       detail,
     });

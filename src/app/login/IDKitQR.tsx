@@ -1,7 +1,7 @@
 "use client";
 
 import Balancer from "react-wrap-balancer";
-import { FC, useCallback, useMemo, useState } from "react";
+import { FC, ReactElement, useCallback, useMemo, useState } from "react";
 import { VerificationState, ISuccessResult } from "@worldcoin/idkit-core";
 import IDKitBridge from "@/components/IDKitBridge";
 import Image from "next/image";
@@ -165,7 +165,7 @@ const Header = ({
   meta?: Meta;
   headerShown: boolean;
   className?: string;
-}): JSX.Element | null =>
+}): ReactElement | null =>
   headerShown ? (
     <div className={className}>
       <div className="flex items-center justify-center space-x-4">

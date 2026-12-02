@@ -17,10 +17,7 @@ const nextConfig = {
     return config;
   },
   reactStrictMode: true,
-  experimental: {
-    instrumentationHook: true,
-    serverComponentsExternalPackages: ["winston"],
-  },
+  serverExternalPackages: ["winston"],
 
   async rewrites() {
     return [

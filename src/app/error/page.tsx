@@ -14,11 +14,11 @@ enum ErrorState {
 }
 
 type Props = {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-const ErrorPage = ({
-  searchParams: {
+const ErrorPage = async ({ searchParams }: Props) => {
+  const {
     code,
     detail,
     attribute,
@@ -29,8 +29,7 @@ const ErrorPage = ({
     state,
     nonce,
     ready,
-  },
-}: Props) => {
+  } = await searchParams;
   let errorState: ErrorState;
   if (
     code === "invalid_request" ||

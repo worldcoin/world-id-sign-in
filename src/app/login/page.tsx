@@ -6,10 +6,11 @@ import { MiniAppRouter } from "./MiniAppWrapper";
 import { IconArrowRight, IconRoadBarrier } from "@/components/icons";
 
 type Props = {
-  searchParams: { [key: string]: string | string[] | undefined };
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
 const LoginPage = async ({ searchParams }: Props) => {
+  const resolvedSearchParams = await searchParams;
   const {
     client_id,
     nonce,
@@ -21,14 +22,13 @@ const LoginPage = async ({ searchParams }: Props) => {
     response_mode,
     code_challenge,
     code_challenge_method,
-  } = searchParams;
+  } = resolvedSearchParams;
 
   if (!ready || !client_id) {
     const urlParams = new URLSearchParams({
       code: "invalid_request",
       detail:
         "Please call the /authorize endpoint with the required parameters.",
-      ...searchParams,
     });
 
     redirect(`/error?${urlParams}`);
@@ -57,7 +57,7 @@ const LoginPage = async ({ searchParams }: Props) => {
   return (
     <div className="flex justify-center items-center h-full w-full px-6">
       <div className="flex flex-grow flex-col max-w-fit">
-        <MiniAppRouter {...searchParams} />
+        <MiniAppRouter {...resolvedSearchParams} />
         <IDKitQR
           scope={scope as string}
           state={state as string}
