@@ -8,10 +8,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: relyance-sci
-  cancel-in-progress: true
-
 jobs:
   execute-relyance-sci:
     name: Relyance SCI Job
@@ -22,11 +18,7 @@ jobs:
 
     steps:
       - name: Run Relyance SCI
-        # main at 2026-12-02
-        # https://github.com/worldcoin/gh-actions-public/commit/092a285f1421a643b0709ea360305b904e910aaf
-        # The action publishes no tags or releases, so pin the reviewed main revision.
-        # zizmor: ignore[stale-action-refs]
-        uses: worldcoin/gh-actions-public/relyance@092a285f1421a643b0709ea360305b904e910aaf
+        uses: worldcoin/gh-actions-public/relyance@main
         # More information: https://github.com/worldcoin/gh-actions-public/tree/main/relyance
         with:
           secrets-dpp-sci-key: ${{ secrets.DPP_SCI_KEY }}
