@@ -112,10 +112,10 @@ export const authenticate = async (
       errorResponse = await responseClone.text();
     }
 
-    console.error(
-      `Could not authenticate OIDC user: ${response.statusText}`,
-      errorResponse
-    );
+    console.error(`Could not authenticate OIDC user: ${response.statusText}`, {
+      client_id,
+      status: response.status,
+    });
 
     const detail = Object.hasOwn(errorResponse, "detail")
       ? errorResponse.detail
@@ -136,8 +136,7 @@ export const authenticate = async (
     if (!responseAuth.code) {
       console.error(
         `Could not authenticate OIDC user: Missing 'code' in response.`,
-        responseAuth,
-        client_id
+        { client_id, response_type }
       );
 
       return {
@@ -164,8 +163,6 @@ export const authenticate = async (
 
   if (state) {
     url_params.append("state", state.toString());
-  } else {
-    console.warn(`Missing 'state' in response.`, responseAuth, client_id);
   }
 
   return { success: true, redirect_uri, url_params };

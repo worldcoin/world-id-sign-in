@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { LinkProps } from "next/link";
-import { ButtonHTMLAttributes } from "react";
+import { ButtonHTMLAttributes, ReactElement } from "react";
 
 interface IButton extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: React.ReactNode;
@@ -12,7 +12,7 @@ export const Button = ({
   children,
   className,
   ...restOfProps
-}: IButton): JSX.Element => {
+}: IButton): ReactElement => {
   return (
     <button
       {...restOfProps}
@@ -39,7 +39,7 @@ export const ButtonLink = ({
   children,
   className,
   ...restOfProps
-}: IButtonLink): JSX.Element => {
+}: IButtonLink): ReactElement => {
   return (
     <Link {...restOfProps}>
       <button

@@ -1,5 +1,5 @@
 import { Spinner } from "./Spinner";
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, ReactElement, useCallback, useEffect, useState } from "react";
 import copy from "copy-to-clipboard";
 import { AnimatePresence, LazyMotion, m } from "framer-motion";
 import { QRCode } from "@worldcoin/idkit/internal";
@@ -28,8 +28,10 @@ const IDKitBridge = ({
   setStage,
   onSuccess,
   setDeeplink,
-}: IIDKitBridge): JSX.Element => {
-  const [intervalId, setIntervalId] = useState<NodeJS.Timer | null>(null);
+}: IIDKitBridge): ReactElement => {
+  const [intervalId, setIntervalId] = useState<ReturnType<
+    typeof setInterval
+  > | null>(null);
 
   const {
     createClient,

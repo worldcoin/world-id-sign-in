@@ -4,8 +4,9 @@ import fetchMock from "jest-fetch-mock";
 import { AUTHENTICATE_MOCK } from "tests/__mocks__/authenticate.mock";
 import { OIDCResponseMode, OIDCResponseType } from "@/types";
 
+fetchMock.enableMocks();
+
 beforeAll(() => {
-  fetchMock.enableMocks();
   fetchMock.mockIf(/\/api\/v1\/oidc\/authorize/, async (req) => {
     const response = {} as Record<string, string>;
 
@@ -145,5 +146,90 @@ describe("/authorize PKCE mode", () => {
     const redirectUrl = new URL(response.headers.get("location")!);
     expect(redirectUrl.searchParams.get("code_challenge_method")).toBeNull();
     expect(redirectUrl.searchParams.get("code_challenge")).toBeNull();
+  });
+});
+
+describe("/authenticate sensitive data handling", () => {
+  test("does not copy authentication fields into validation error URLs", async () => {
+    const response = await testAuthenticate({ credential_type: "invalid" });
+    const redirectUrl = new URL(response.headers.get("location")!);
+
+    expect(response.status).toBe(303);
+    expect(redirectUrl.pathname).toBe("/error");
+    expect(redirectUrl.searchParams.get("code")).toBe("invalid_request");
+    expect(redirectUrl.searchParams.get("attribute")).toBe("credential_type");
+    expect(redirectUrl.searchParams.has("proof")).toBe(false);
+    expect(redirectUrl.searchParams.has("nullifier_hash")).toBe(false);
+    expect(redirectUrl.searchParams.has("merkle_root")).toBe(false);
+    expect(redirectUrl.searchParams.has("nonce")).toBe(false);
+  });
+
+  test("does not log authorization response credentials", async () => {
+    const consoleWarn = jest
+      .spyOn(console, "warn")
+      .mockImplementation(() => undefined);
+    fetchMock.mockIf(/\/api\/v1\/oidc\/authorize/, () =>
+      Promise.resolve(
+        JSON.stringify({ id_token: "sensitive-id-token", token: "sensitive" })
+      )
+    );
+
+    await testAuthenticate({
+      response_type: "id_token token",
+      response_mode: OIDCResponseMode.Fragment,
+      state: null,
+    });
+
+    expect(consoleWarn).not.toHaveBeenCalled();
+    consoleWarn.mockRestore();
+  });
+
+  test("does not log a failed authorization response body", async () => {
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    fetchMock.mockIf(/\/api\/v1\/oidc\/authorize/, () =>
+      Promise.resolve({
+        body: JSON.stringify({ detail: "sensitive response" }),
+        init: { status: 400, statusText: "Bad Request" },
+      })
+    );
+
+    await testAuthenticate({});
+
+    expect(consoleError).toHaveBeenCalledWith(
+      "Could not authenticate OIDC user: Bad Request",
+      {
+        client_id: AUTHENTICATE_MOCK.client_id,
+        status: 400,
+      }
+    );
+    expect(consoleError).not.toHaveBeenCalledWith(
+      expect.anything(),
+      expect.objectContaining({ detail: "sensitive response" })
+    );
+    consoleError.mockRestore();
+  });
+
+  test("does not log credentials when an authorization code is missing", async () => {
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    fetchMock.mockIf(/\/api\/v1\/oidc\/authorize/, () =>
+      Promise.resolve(
+        JSON.stringify({ id_token: "sensitive-id-token", token: "sensitive" })
+      )
+    );
+
+    await testAuthenticate({ response_type: OIDCResponseType.Code });
+
+    expect(consoleError).toHaveBeenCalledWith(
+      "Could not authenticate OIDC user: Missing 'code' in response.",
+      {
+        client_id: AUTHENTICATE_MOCK.client_id,
+        response_type: OIDCResponseType.Code,
+      }
+    );
+    consoleError.mockRestore();
   });
 });

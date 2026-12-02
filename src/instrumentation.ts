@@ -6,10 +6,14 @@ export async function register() {
   try {
     if (
       typeof window === "undefined" &&
-      process.env.NEXT_RUNTIME === "nodejs"
+      process.env.NEXT_RUNTIME === "nodejs" &&
+      process.env.NODE_ENV === "production"
     ) {
       console.log("Registering dd-trace");
 
+      // Keep logger preload dependencies in Next's standalone trace.
+      await import("next-logger");
+      await import("pino");
       const ddTrace = await import("dd-trace");
 
       const tracer = ddTrace.default.init({

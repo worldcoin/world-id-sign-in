@@ -3,23 +3,34 @@ name: CI
 on:
   - pull_request
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     name: Code formatting & linting
     runs-on:
       group: arc-public-large-amd64-runner
     steps:
-      - uses: actions/checkout@v3
+      # https://github.com/actions/checkout/releases/tag/v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node 20
-        uses: actions/setup-node@v3
+        # https://github.com/actions/setup-node/releases/tag/v7.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
 
       - name: Install Dependencies
-        uses: pnpm/action-setup@v2
+        # https://github.com/pnpm/action-setup/releases/tag/v6.1.1
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 9
           run_install: |
             - args: [--frozen-lockfile]
 
@@ -37,17 +48,21 @@ jobs:
     runs-on:
       group: arc-public-large-amd64-runner
     steps:
-      - uses: actions/checkout@v3
+      # https://github.com/actions/checkout/releases/tag/v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Node 20
-        uses: actions/setup-node@v3
+        # https://github.com/actions/setup-node/releases/tag/v7.2.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 20
 
       - name: Install Dependencies
-        uses: pnpm/action-setup@v2
+        # https://github.com/pnpm/action-setup/releases/tag/v6.1.1
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 9
           run_install: |
             - args: [--frozen-lockfile]
 

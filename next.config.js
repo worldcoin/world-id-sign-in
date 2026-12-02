@@ -4,23 +4,22 @@ const OIDC_ROUTES = ["/token", "/userinfo", "/introspect", "/jwks.json"];
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
-  webpack: (config, { isServer }) => {
+  webpack: (config, { dev, isServer }) => {
     if (isServer) {
       config.externals.push({
         "utf-8-validate": "utf-8-validate",
         bufferutil: "bufferutil",
         "dd-trace": "dd-trace",
       });
-      // NOTE: enables server-side source maps for debugging
-      config.devtool = "source-map";
+      if (!dev) {
+        // NOTE: enables server-side source maps for debugging
+        config.devtool = "source-map";
+      }
     }
     return config;
   },
   reactStrictMode: true,
-  experimental: {
-    instrumentationHook: true,
-    serverComponentsExternalPackages: ["winston"],
-  },
+  serverExternalPackages: ["next-logger", "pino", "winston"],
 
   async rewrites() {
     return [

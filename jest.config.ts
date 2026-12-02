@@ -1,4 +1,4 @@
-import nextJest from "next/jest";
+import nextJest from "next/jest.js";
 import type { Config } from "jest";
 
 const createJestConfig = nextJest({
@@ -8,6 +8,7 @@ const createJestConfig = nextJest({
 
 const customJestConfig: Config = {
   moduleDirectories: ["node_modules", "<rootDir>"],
+  modulePathIgnorePatterns: ["<rootDir>/.next/"],
   testEnvironment: "node",
   setupFiles: ["./jest.setup.ts"],
   globalSetup: "./tests/setupEnv.ts",
@@ -17,6 +18,4 @@ const customJestConfig: Config = {
 
 const config = createJestConfig(customJestConfig);
 
-// createJestConfig is exported this way to ensure that next/jest can load the Next.js config which is async
-module.exports = config;
 export default config;

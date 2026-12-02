@@ -12,9 +12,9 @@ import {
 import { OIDCResponseMode } from "@/types";
 import { OIDCErrorCodes } from "@/api-helpers/errors";
 
-beforeAll(() => {
-  fetchMock.enableMocks();
+fetchMock.enableMocks();
 
+beforeAll(() => {
   fetchMock.mockIf(/\/api\/v1\/oidc\/validate/).mockResponse(
     JSON.stringify({
       app_id: AUTHENTICATE_MOCK.client_id,
