@@ -13,7 +13,7 @@
     "typecheck": "tsc"
   },
   "engines": {
-    "node": ">=20.9"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "dependencies": {
     "@types/node": "20.19.43",
@@ -51,5 +51,5 @@
     "typescript": "5.9.3",
     "whatwg-fetch": "3.6.20"
   },
-  "packageManager": "pnpm@12.25.1+sha512-psZ31wNNPXmvE28z2zPNbUEz1z+lZaBr1kqPCW0lN92HoI1o4Y/zd3cf9RwY4uwxvgO0RnDrGeJBiQ6uOu0Bag=="
+  "packageManager": "pnpm@12.25.1+sha512.a6c677d7034d3d79af136f33db33cd6d4133d73fa565a06bd64a8f096d2537dd87a08d68e18ff377771ff51c18e2ec31be03b44670eb19e241890eae3aed016a"
 }
