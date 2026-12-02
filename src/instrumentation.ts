@@ -10,6 +10,9 @@ export async function register() {
     ) {
       console.log("Registering dd-trace");
 
+      // Keep logger preload dependencies in Next's standalone trace.
+      await import("next-logger");
+      await import("pino");
       const ddTrace = await import("dd-trace");
 
       const tracer = ddTrace.default.init({

@@ -17,7 +17,7 @@ const nextConfig = {
     return config;
   },
   reactStrictMode: true,
-  serverExternalPackages: ["winston"],
+  serverExternalPackages: ["next-logger", "pino", "winston"],
 
   async rewrites() {
     return [

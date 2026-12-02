@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "node server.js",
     "lint": "eslint .",
@@ -16,14 +16,11 @@
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "dependencies": {
-    "@types/node": "20.19.43",
     "@worldcoin/idkit": "2.4.2",
     "@worldcoin/idkit-core": "2.1.0",
     "clsx": "1.2.1",
     "copy-to-clipboard": "3.3.3",
     "dd-trace": "5.138.0",
-    "eslint": "10.16.0",
-    "eslint-config-next": "16.4.6",
     "framer-motion": "14.14.0",
     "next": "16.4.6",
     "next-logger": "5.0.2",
@@ -39,9 +36,12 @@
   "devDependencies": {
     "@next/env": "16.4.6",
     "@types/jest": "30.0.0",
+    "@types/node": "20.19.43",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "autoprefixer": "10.7.1",
+    "eslint": "9.39.3",
+    "eslint-config-next": "16.4.6",
     "jest": "30.5.2",
     "jest-fetch-mock": "4.2.0",
     "postcss": "8.5.34",

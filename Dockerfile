@@ -13,13 +13,6 @@ WORKDIR /app
 # Install dependencies based on the preferred package manager
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm i --frozen-lockfile
-# Server depencies are runtime depencies required for running the Node.JS server, bundled separately
-# this includes logging dependencies
-FROM base AS server_deps
-WORKDIR /app
-
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN pnpm i --frozen-lockfile --prod
 
 # Rebuild the source code only when needed
 FROM base AS builder
@@ -52,7 +45,6 @@ RUN chown nextjs:nodejs .next
 # Automatically leverage output traces to reduce image size
 # https://nextjs.org/docs/advanced-features/output-file-tracing
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=server_deps --chown=nextjs:nodejs /app/node_modules/. ./node_modules/.
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 # Package managers are build tools and should not ship in the runtime image.

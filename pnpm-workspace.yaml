@@ -9,14 +9,11 @@ allowBuilds:
   core-js: false
 
 allowedDeprecatedVersions:
+  # Version 4 removes the legacy bridge APIs this retiring service still exposes.
   "@worldcoin/idkit": 2.4.2
   "@worldcoin/idkit-core": 2.1.0
-
-peerDependencyRules:
-  allowedVersions:
-    "eslint-plugin-import>eslint": "10"
-    "eslint-plugin-jsx-a11y>eslint": "10"
-    "eslint-plugin-react>eslint": "10"
+  # eslint-plugin-react does not yet support ESLint 10's rule context API.
+  eslint: 9.39.3
 
 overrides:
   "@babel/core": 7.29.16
